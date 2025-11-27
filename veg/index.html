@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeggieMart - Online Vegetable Shop</title>
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login/Signup Page -->
+    <div class="auth-container" id="authPage">
+        <div class="auth-box">
+            <div class="auth-logo">
+                <h1>VeggieMart</h1>
+                <p>Your favorite online vegetable shop</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" id="signupTab" onclick="switchAuthTab('signup')">Sign Up</div>
+            </div>
+            
+            <div id="loginForm">
+                <h2>Welcome Back</h2>
+                <input type="email" id="loginEmail" placeholder="Email Address" />
+                <input type="password" id="loginPassword" placeholder="Password" />
+                <button onclick="login()">Login</button>
+                <div class="auth-footer">
+                    <p><a href="#" onclick="alert('Password reset link would be sent to your email')">Forgot password?</a></p>
+                </div>
+            </div>
+            
+            <div id="signupForm" style="display: none;">
+                <h2>Create Account</h2>
+                <input type="text" id="signupName" placeholder="Full Name" />
+                <input type="email" id="signupEmail" placeholder="Email Address" />
+                <input type="password" id="signupPassword" placeholder="Password" />
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" />
+                <button onclick="signup()">Sign Up</button>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" onclick="switchAuthTab('login')">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verification Page (hidden initially) -->
+    <div class="auth-container" id="verificationPage" style="display: none;">
+        <div class="verification-box">
+            <div class="verification-icon">✉️</div>
+            <h2>Verify Your Email</h2>
+            <p>We've sent a verification link to <span id="userEmailDisplay"></span></p>
+            <p>Please check your email and click the link to verify your account.</p>
+            <button onclick="simulateEmailVerification()">I've Verified My Email</button>
+            <div class="auth-footer">
+                <p>Didn't receive the email? <a href="#" onclick="resendVerificationEmail()">Resend</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (hidden initially) -->
+    <div class="main-app" id="mainApp">
+        <header>
+            <div class="header-content">
+                <h1>VeggieMart</h1>
+                <p>Your favorite online veggies shop</p>
+                <div class="top-bar">
+                    <div class="search-container">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchBar" placeholder="Search for vegetables..." />
+                    </div>
+                    <div class="user-profile" onclick="showProfile()">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <div class="cart-counter" id="cartButton">
+                            🛒 Cart: <span id="cartCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="filters scroll-container">
+            <button onclick="filterCategory('all')">All Vegetables</button>
+            <button onclick="filterCategory('leafy')">Leafy Greens</button>
+            <button onclick="filterCategory('root')">Root Vegetables</button>
+            <button onclick="filterCategory('fruit')">Fruit Vegetables</button>
+            <button onclick="filterCategory('exotic')">Exotic Vegetables</button>
+        </section>
+
+        <main class="scroll-container">
+            <div class="product-grid" id="productGrid">
+                <!-- Product cards will be dynamically inserted by JavaScript -->
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>📞 +91 9047944069</p>
+                    <p>✉️ support@veggiemart.com</p>
+                    <div class="social-icons">
+                        <a href="#">📱</a>
+                        <a href="#">📘</a>
+                        <a href="#">📸</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Locations</h3>
+                    <p>🏢 Head Office: Farmer Gardern , TRICHY</p>
+                    <p>🏪 Store: 456 Veggie Plaza, Tiruchencode</p>
+                    <p>🏪 Store: 789 Farm Road,Tricy</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#" onclick="alert('About Us page would go here')">About Us</a>
+                    <a href="#" onclick="alert('FAQ page would go here')">FAQs</a>
+                    <a href="#" onclick="alert('Privacy Policy page would go here')">Privacy Policy</a>
+                    <a href="#" onclick="alert('Terms page would go here')">Terms & Conditions</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 VeggieMart. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div id="paymentProcess">
+            <h2>Complete Your Payment</h2>
+            <p>Scan the QR code below to pay using UPI, Paytm, or other payment apps</p>
+            
+            <div class="qr-code">
+                <img src="WhatsApp Image 2025-10-16 at 2.15.10 PM.jpeg" alt="Payment QR Code" id="qrCodeImage">
+            </div>
+            
+            <div class="payment-timer">
+                Time remaining: <span id="paymentTimer">05:00</span>
+            </div>
+            
+            <p>Order Total: <strong id="paymentAmount">₹0</strong></p>
+            
+            <div class="payment-options">
+                <img src="https://static.vecteezy.com/system/resources/previews/021/515/020/non_2x/google-pay-logo-symbol-design-illustration-free-vector.jpg" alt="Google Pay" class="payment-option">
+                <img src="https://tradebrains.in/wp-content/uploads/2019/09/Paytm-UPI-App-in-India.jpg" alt="Paytm" class="payment-option">
+                <img src="https://cdn.freelogovectors.net/wp-content/uploads/2023/11/phonepe_logo-freelogovectors.net_.png" alt="PhonePe" class="payment-option">
+                <img src="https://logodix.com/logo/1763566.png" alt="UPI" class="payment-option">
+            </div>
+            
+            <button class="close-payment" onclick="completePayment()">I've Made the Payment</button>
+            <button class="close-payment" onclick="closePayment()" style="background-color: #f44336; margin-top: 0.5rem;">Cancel Payment</button>
+        </div>
+        
+        <div class="payment-success" id="paymentSuccess" style="display: none;">
+            <!-- Success content will be added dynamically -->
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-header">
+            <h2>My Profile</h2>
+            <button class="close-profile" onclick="hideProfile()">×</button>
+        </div>
+        
+        <div class="profile-info">
+            <p><strong>Name:</strong> <span id="profileName">User Name</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail">user@example.com</span></p>
+            <p><strong>Address:</strong> <span id="profileAddress">123 Green Land,Trichy</span></p>
+            <p><strong>Phone:</strong> <span id="profilePhone">+91 9047944069</span></p>
+        </div>
+        
+        <div class="profile-actions">
+            <button class="profile-btn edit-profile" onclick="showAddressForm()">Edit Address</button>
+            <button class="profile-btn logout" onclick="logout()">Logout</button>
+        </div>
+        
+        <div class="address-form" id="addressForm">
+            <h3>Update Address</h3>
+            <input type="text" id="addressLine1" placeholder="Address Line 1">
+            <input type="text" id="addressLine2" placeholder="Address Line 2">
+            <input type="text" id="addressCity" placeholder="City">
+            <input type="text" id="addressState" placeholder="State">
+            <input type="text" id="addressPincode" placeholder="Pincode">
+            <input type="text" id="addressPhone" placeholder="Phone Number">
+            <button class="profile-btn edit-profile" onclick="updateAddress()">Save Address</button>
+            <button class="profile-btn logout" onclick="hideAddressForm()" style="margin-top: 0.5rem;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Link to your JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
+
